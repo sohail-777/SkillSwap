@@ -3,8 +3,12 @@
  * Replaces the old schema.sql / seed.sql (MySQL) entirely.
  * Run with: npm run seed  (from /server, uses ../database/seed.js)
  */
-require("dotenv").config({ path: require("path").join(__dirname, "../server/.env") });
-const mongoose = require("mongoose");
+const path = require("path");
+const { createRequire } = require("module");
+const serverRequire = createRequire(path.join(__dirname, "../server/package.json"));
+
+serverRequire("dotenv").config({ path: path.join(__dirname, "../server/.env") });
+const mongoose = serverRequire("mongoose");
 
 const User = require("../server/models/User");
 const Category = require("../server/models/Category");
